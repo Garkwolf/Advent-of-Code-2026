@@ -1,0 +1,66 @@
+# Advent of Code 2026 (C++20)
+
+One standalone executable per day (`day01`, `day02`, ...). Standard library only.
+
+```
+src/      dayNN.hpp (parsing + solving), dayNN.cpp (CLI entry point)
+tests/    dayNN_test.cpp (unit tests), dayNN_example.txt (puzzle examples)
+inputs/   dayNN.txt — personal puzzle inputs (git-ignored)
+```
+
+## Days
+
+All days are C++20. N = input size, D = number of distinct IDs; V / E = graph vertices / edges; for grids, W × H cells, M = min(W, H).
+
+| Day | Title | Algorithm | Time | Space |
+|---|---|---|---|---|
+| 01 | Dusty Shed | Hash-map frequency count; partial sort of the first 4 entries (most / least frequent) with a 3rd-vs-4th tie check; overflow-checked product | O(N + D) expected | O(D) |
+| 02 | Fulminating Farmland | Part 1: per instruction, add `((target - current - 1) mod 6) + 1` (no waypoint simulation). Part 2: the furthest-first order is all reds, then v, b, g, y, o grouped; every step but one passes red again, so the distance is `6N - (6 - m)`, where m is the smallest non-red color index present (6 if none) | O(N) | O(1) auxiliary |
+| 03 | Foggy Forest | Part 1: each pair of trees in a row (side d apart) is the top edge of a candidate square; check the two trees d rows below. Part 2: each pair of trees P, Q with canonical side vector v = Q − P (dx > 0, dy ≥ 0) generates the corners P + rot(v), Q + rot(v), rot(a, b) = (−b, a); exactly one side of every square is canonical, so each square is counted once | Part 1: O(W·H + T·M), T = trees; Part 2: O(W·H + T²) | Part 1: O(1) auxiliary; Part 2: O(T) |
+| 04 | Perilous Pier | Minimum period with wildcards: for p = 1, 2, …, accept the first period where every residue class mod p has at most one distinct known color (`?` matches anything); p = length always works. Part 1 applies it to each line, Part 2 to all lines concatenated (same solver; rejected periods usually fail after a few known colors) | O(n·p\*) ≤ O(n²) worst case, n = barcode length, p\* = answer | Solver: O(1) auxiliary, no allocation; parsed document: O(n) |
+| 05 | Rhythmic Factory | One breadth-first search over displayed values from 0 serves both parts: a value's future depends only on the value, so its first (shallowest) visit dominates and every value is expanded once. Part 1: at most 3 presses, hash-set visited set (values are unbounded). Part 2: unlimited presses until no new value appears, display 0..9999, a press whose result would exceed 9999 is a no-op (self-loop); visited set is a `std::bitset<10000>`. Buttons are an enum + operands; digit operations (append, replace, octal, backspace) are integer-only and take an upper limit, rejecting results beyond it before any multiply/add can overflow | Part 1: O(R·B·L), R = distinct values reached with < 3 presses (≤ 1 + B + B²); Part 2: O(R·B·L), R ≤ V + 1 = 10 000 reachable values; B = buttons, L ≤ 22 digits per operation | Part 1: O(R′), R′ = reachable values; Part 2: O(R) queue + O(V) bits |
+| 06 | Obscured Airfield | Part 1: multi-source BFS from all boundary lights (degree < 4) gives each light its distance to the nearest boundary, which in an n × n grid is min(r, c, n−1−r, n−1−c); for odd n that is maximal, (n−1)/2, only at the geometric center. Part 2: BFS from a corner O and an adjacent corner A gives d_O = r + c and d_A = r + (n−1−c), so r = (d_O + d_A − (n−1))/2 and c = (d_O − d_A + (n−1))/2 for just the anchors and the target; then each of the 8 square symmetries (axis swap + two signs) gets its translation from the first anchor and must match every other anchor; the answer must be the same under every matching placement (otherwise ambiguous). Arbitrary IDs are mapped to compact indices with a hash map; adjacency is a fixed `std::array` of 4 neighbors per light; duplicate edge declarations are ignored. Cheap checks reject non-square / inconsistent graphs | O(V + E) expected | O(V + E) graph; Part 2: O(V) auxiliary |
+
+## Build
+
+Requires CMake ≥ 3.20 and a C++20 compiler (tested with MSVC / Visual Studio 2026).
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
+```
+
+## Run
+
+Each executable takes the input file path as its only argument:
+
+```powershell
+.\build\Release\day01.exe tests\day01_example.txt
+.\build\Release\day01.exe inputs\day01.txt
+.\build\Release\day02.exe tests\day02_example.txt
+.\build\Release\day02.exe inputs\day02.txt
+.\build\Release\day03.exe tests\day03_example.txt
+.\build\Release\day03.exe inputs\day03.txt
+.\build\Release\day04.exe tests\day04_example.txt
+.\build\Release\day04.exe inputs\day04.txt
+.\build\Release\day05.exe tests\day05_example.txt
+.\build\Release\day05.exe inputs\day05.txt
+.\build\Release\day06.exe tests\day06_example.txt 7 1:11,20 2:10,22 3:12,20
+.\build\Release\day06.exe inputs\day06.txt
+```
+
+(With single-config generators such as Ninja, the executable is at `build/day01`.)
+
+Day 6 Part 2 takes optional `<target-id> <id>:<x>,<y> ...` arguments (target light, then anchors); without them it uses the actual puzzle's anchors and target.
+
+## Test
+
+```powershell
+ctest --test-dir build -C Release --output-on-failure
+```
+
+## Adding a day
+
+1. Add `src/dayNN.hpp`, `src/dayNN.cpp`, `tests/dayNN_test.cpp`, `tests/dayNN_example.txt`.
+2. Copy the Day 01 block in `CMakeLists.txt` and rename.
+3. Put your input in `inputs/dayNN.txt`.

@@ -1,0 +1,20 @@
+# Build output
+build/
+out/
+cmake-build-*/
+
+# IDE / tooling artifacts
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+CMakeUserPresets.json
+compile_commands.json
+
+# Personal puzzle inputs (not redistributable)
+inputs/*
+!inputs/.gitkeep
+
+# Local AI tooling
+.ai-toolkit/
