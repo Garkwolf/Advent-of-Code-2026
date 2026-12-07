@@ -87,3 +87,19 @@ add_test(NAME day06_invalid_anchor COMMAND day06 ${CMAKE_SOURCE_DIR}/tests/day06
 set_tests_properties(day06_invalid_anchor PROPERTIES WILL_FAIL TRUE)
 add_test(NAME day06_missing_input COMMAND day06 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
 set_tests_properties(day06_missing_input PROPERTIES WILL_FAIL TRUE)
+
+# Day 07
+add_executable(day07 src/day07.cpp)
+add_executable(day07_test tests/day07_test.cpp)
+target_include_directories(day07_test PRIVATE src)
+
+add_test(NAME day07_unit COMMAND day07_test)
+# Optional <part-1-target> <part-2-target>: the examples use other names than SHOVEL and X.
+add_test(NAME day07_example COMMAND day07 ${CMAKE_SOURCE_DIR}/tests/day07_example.txt SHOVEL SHOVEL)
+set_tests_properties(day07_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 7 - Part 1: 10185,13797[\r\n]+Day 7 - Part 2: 10185,13797[\r\n]")
+add_test(NAME day07_example2 COMMAND day07 ${CMAKE_SOURCE_DIR}/tests/day07_example2.txt M A)
+set_tests_properties(day07_example2 PROPERTIES PASS_REGULAR_EXPRESSION "Day 7 - Part 1: 10,20[\r\n]+Day 7 - Part 2: 8,23[\r\n]")
+add_test(NAME day07_undetermined COMMAND day07 ${CMAKE_SOURCE_DIR}/tests/day07_example.txt SHOVEL G)
+set_tests_properties(day07_undetermined PROPERTIES WILL_FAIL TRUE)
+add_test(NAME day07_missing_input COMMAND day07 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
+set_tests_properties(day07_missing_input PROPERTIES WILL_FAIL TRUE)

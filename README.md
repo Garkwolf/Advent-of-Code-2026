@@ -20,6 +20,7 @@ All days are C++20. N = input size, D = number of distinct IDs; V / E = graph ve
 | 04 | Perilous Pier | Minimum period with wildcards: for p = 1, 2, …, accept the first period where every residue class mod p has at most one distinct known color (`?` matches anything); p = length always works. Part 1 applies it to each line, Part 2 to all lines concatenated (same solver; rejected periods usually fail after a few known colors) | O(n·p\*) ≤ O(n²) worst case, n = barcode length, p\* = answer | Solver: O(1) auxiliary, no allocation; parsed document: O(n) |
 | 05 | Rhythmic Factory | One breadth-first search over displayed values from 0 serves both parts: a value's future depends only on the value, so its first (shallowest) visit dominates and every value is expanded once. Part 1: at most 3 presses, hash-set visited set (values are unbounded). Part 2: unlimited presses until no new value appears, display 0..9999, a press whose result would exceed 9999 is a no-op (self-loop); visited set is a `std::bitset<10000>`. Buttons are an enum + operands; digit operations (append, replace, octal, backspace) are integer-only and take an upper limit, rejecting results beyond it before any multiply/add can overflow | Part 1: O(R·B·L), R = distinct values reached with < 3 presses (≤ 1 + B + B²); Part 2: O(R·B·L), R ≤ V + 1 = 10 000 reachable values; B = buttons, L ≤ 22 digits per operation | Part 1: O(R′), R′ = reachable values; Part 2: O(R) queue + O(V) bits |
 | 06 | Obscured Airfield | Part 1: multi-source BFS from all boundary lights (degree < 4) gives each light its distance to the nearest boundary, which in an n × n grid is min(r, c, n−1−r, n−1−c); for odd n that is maximal, (n−1)/2, only at the geometric center. Part 2: BFS from a corner O and an adjacent corner A gives d_O = r + c and d_A = r + (n−1−c), so r = (d_O + d_A − (n−1))/2 and c = (d_O − d_A + (n−1))/2 for just the anchors and the target; then each of the 8 square symmetries (axis swap + two signs) gets its translation from the first anchor and must match every other anchor; the answer must be the same under every matching placement (otherwise ambiguous). Arbitrary IDs are mapped to compact indices with a hash map; adjacency is a fixed `std::array` of 4 neighbors per light; duplicate edge declarations are ignored. Cheap checks reject non-square / inconsistent graphs | O(V + E) expected | O(V + E) graph; Part 2: O(V) auxiliary |
+| 07 | Lava Flows | Every instruction is kept (a location may have several definitions; names may only be referenced). Part 1: from the target, a DFS collects its dependency closure; inside it, event-driven forward propagation fires an instruction once all its dependencies are known (absolute ones first, each instruction at most once); the first instruction to fire determines a location and every later one must agree (conflict → error); undefined names, anchorless cycles and anything outside the closure are irrelevant; coordinates are exact dyadic rationals (numerator / 2^k, overflow-checked 64-bit). Part 2: every instruction is a linear equation (A = p, B − A = d, 2C − A − B = 0) with one coefficient row and two right-hand sides (x, y); a BFS restricts the system to the target's connected component and orders its columns farthest-first with the target last; rows are reduced one at a time to echelon form by sparse integer-only elimination (row·b/g − pivot·a/g, g = gcd, then the whole row is divided by its gcd); a row cancelling to 0 = c ≠ 0 is a contradiction; the target is unique exactly when its column becomes a pivot, whose row then reads a·target = (x, y), so free variables never get arbitrary values; the answer is a reduced fraction. All arithmetic is overflow-checked int64 (sign-magnitude products, exact whenever the result fits) | Part 1: O(I + L) expected, I = instructions, L = locations. Part 2: O(I + L) for the component search plus elimination: worst case O(E·V²) for E equations, V variables (fill-in can make rows dense); on the actual input rows stay ≤ 6 terms | Part 1: O(I + L). Part 2: O(I + L + stored row terms), worst case O(V²) |
 
 ## Build
 
@@ -47,11 +48,16 @@ Each executable takes the input file path as its only argument:
 .\build\Release\day05.exe inputs\day05.txt
 .\build\Release\day06.exe tests\day06_example.txt 7 1:11,20 2:10,22 3:12,20
 .\build\Release\day06.exe inputs\day06.txt
+.\build\Release\day07.exe tests\day07_example.txt SHOVEL SHOVEL
+.\build\Release\day07.exe tests\day07_example2.txt M A
+.\build\Release\day07.exe inputs\day07.txt
 ```
 
 (With single-config generators such as Ninja, the executable is at `build/day01`.)
 
 Day 6 Part 2 takes optional `<target-id> <id>:<x>,<y> ...` arguments (target light, then anchors); without them it uses the actual puzzle's anchors and target.
+
+Day 7 takes optional `<part-1-target> <part-2-target>` location names; without them it uses SHOVEL and X.
 
 ## Test
 
