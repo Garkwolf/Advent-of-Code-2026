@@ -103,3 +103,14 @@ add_test(NAME day07_undetermined COMMAND day07 ${CMAKE_SOURCE_DIR}/tests/day07_e
 set_tests_properties(day07_undetermined PROPERTIES WILL_FAIL TRUE)
 add_test(NAME day07_missing_input COMMAND day07 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
 set_tests_properties(day07_missing_input PROPERTIES WILL_FAIL TRUE)
+
+# Day 08
+add_executable(day08 src/day08.cpp)
+add_executable(day08_test tests/day08_test.cpp)
+target_include_directories(day08_test PRIVATE src)
+
+add_test(NAME day08_unit COMMAND day08_test)
+add_test(NAME day08_example COMMAND day08 ${CMAKE_SOURCE_DIR}/tests/day08_example.txt)
+set_tests_properties(day08_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 8 - Part 1: dceacbed[\r\n]+Day 8 - Part 2: edebcaac[\r\n]")
+add_test(NAME day08_missing_input COMMAND day08 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
+set_tests_properties(day08_missing_input PROPERTIES WILL_FAIL TRUE)
