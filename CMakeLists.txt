@@ -114,3 +114,23 @@ add_test(NAME day08_example COMMAND day08 ${CMAKE_SOURCE_DIR}/tests/day08_exampl
 set_tests_properties(day08_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 8 - Part 1: dceacbed[\r\n]+Day 8 - Part 2: edebcaac[\r\n]")
 add_test(NAME day08_missing_input COMMAND day08 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
 set_tests_properties(day08_missing_input PROPERTIES WILL_FAIL TRUE)
+
+# Day 09
+add_executable(day09 src/day09.cpp)
+add_executable(day09_test tests/day09_test.cpp)
+target_include_directories(day09_test PRIVATE src)
+
+add_test(NAME day09_unit COMMAND day09_test)
+add_test(NAME day09_example COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/day09_example.txt)
+set_tests_properties(day09_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 9 - Part 1: 290521[\r\n]+Day 9 - Part 2: 662985[\r\n]")
+add_test(NAME day09_example2 COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/day09_example2.txt)
+set_tests_properties(day09_example2 PROPERTIES PASS_REGULAR_EXPRESSION "Day 9 - Part 1: 50104[\r\n]+Day 9 - Part 2: 50104[\r\n]")
+add_test(NAME day09_example3 COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/day09_example3.txt)
+set_tests_properties(day09_example3 PROPERTIES PASS_REGULAR_EXPRESSION "Day 9 - Part 1: 1853455[\r\n]+Day 9 - Part 2: 2663193[\r\n]")
+# A 4 x 4 board has six circuits: Part 2 must report it as unresolved instead of guessing.
+add_test(NAME day09_ambiguous COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/day09_ambiguous.txt)
+set_tests_properties(day09_ambiguous PROPERTIES PASS_REGULAR_EXPRESSION "no unique circuit could be deduced: 12 tiles remain undetermined")
+add_test(NAME day09_ambiguous_exit_code COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/day09_ambiguous.txt)
+set_tests_properties(day09_ambiguous_exit_code PROPERTIES WILL_FAIL TRUE)
+add_test(NAME day09_missing_input COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
+set_tests_properties(day09_missing_input PROPERTIES WILL_FAIL TRUE)
