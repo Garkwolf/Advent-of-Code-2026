@@ -134,3 +134,14 @@ add_test(NAME day09_ambiguous_exit_code COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/
 set_tests_properties(day09_ambiguous_exit_code PROPERTIES WILL_FAIL TRUE)
 add_test(NAME day09_missing_input COMMAND day09 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
 set_tests_properties(day09_missing_input PROPERTIES WILL_FAIL TRUE)
+
+# Day 10
+add_executable(day10 src/day10.cpp)
+add_executable(day10_test tests/day10_test.cpp)
+target_include_directories(day10_test PRIVATE src)
+
+add_test(NAME day10_unit COMMAND day10_test)
+add_test(NAME day10_example COMMAND day10 ${CMAKE_SOURCE_DIR}/tests/day10_example.txt)
+set_tests_properties(day10_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 10 - Part 1: 48384[\r\n]+Day 10 - Part 2: 11424[\r\n]")
+add_test(NAME day10_missing_input COMMAND day10 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
+set_tests_properties(day10_missing_input PROPERTIES WILL_FAIL TRUE)
