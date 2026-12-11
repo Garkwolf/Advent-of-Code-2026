@@ -145,3 +145,14 @@ add_test(NAME day10_example COMMAND day10 ${CMAKE_SOURCE_DIR}/tests/day10_exampl
 set_tests_properties(day10_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 10 - Part 1: 48384[\r\n]+Day 10 - Part 2: 11424[\r\n]")
 add_test(NAME day10_missing_input COMMAND day10 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
 set_tests_properties(day10_missing_input PROPERTIES WILL_FAIL TRUE)
+
+# Day 11
+add_executable(day11 src/day11.cpp)
+add_executable(day11_test tests/day11_test.cpp)
+target_include_directories(day11_test PRIVATE src)
+
+add_test(NAME day11_unit COMMAND day11_test)
+add_test(NAME day11_example COMMAND day11 ${CMAKE_SOURCE_DIR}/tests/day11_example.txt)
+set_tests_properties(day11_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 11 - Part 1: 3545[\r\n]+Day 11 - Part 2: 40[\r\n]")
+add_test(NAME day11_missing_input COMMAND day11 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
+set_tests_properties(day11_missing_input PROPERTIES WILL_FAIL TRUE)
