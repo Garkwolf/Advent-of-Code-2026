@@ -22,3 +22,7 @@ inputs/*
 # Python bytecode caches
 __pycache__/
 *.py[cod]
+
+# .NET build output (C# alternatives)
+alternatives/csharp/**/bin/
+alternatives/csharp/**/obj/

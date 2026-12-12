@@ -34,6 +34,7 @@ Additional solutions in other languages, alongside the C++ ones (not part of the
 | Day | Language | Directory |
 |---|---|---|
 | 08 | Python 3.10+ | [alternatives/python/day08](alternatives/python/day08/README.md) (run and test instructions) |
+| 11 | C# 14 / .NET 10 | [alternatives/csharp/day11](alternatives/csharp/day11/README.md) (build, run and test instructions) |
 
 ## Build
 
