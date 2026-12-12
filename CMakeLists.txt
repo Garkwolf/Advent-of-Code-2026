@@ -156,3 +156,16 @@ add_test(NAME day11_example COMMAND day11 ${CMAKE_SOURCE_DIR}/tests/day11_exampl
 set_tests_properties(day11_example PROPERTIES PASS_REGULAR_EXPRESSION "Day 11 - Part 1: 3545[\r\n]+Day 11 - Part 2: 40[\r\n]")
 add_test(NAME day11_missing_input COMMAND day11 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
 set_tests_properties(day11_missing_input PROPERTIES WILL_FAIL TRUE)
+
+# Day 12 (one computational part; the second star is the completion reward)
+add_executable(day12 src/day12.cpp)
+add_executable(day12_test tests/day12_test.cpp)
+target_include_directories(day12_test PRIVATE src)
+
+add_test(NAME day12_unit COMMAND day12_test)
+add_test(NAME day12_example COMMAND day12 ${CMAKE_SOURCE_DIR}/tests/day12_example.txt)
+set_tests_properties(day12_example PROPERTIES PASS_REGULAR_EXPRESSION "^Day 12 - Part 1: 19472200[\r\n]+$")
+add_test(NAME day12_example_depth1 COMMAND day12 ${CMAKE_SOURCE_DIR}/tests/day12_example.txt 1)
+set_tests_properties(day12_example_depth1 PROPERTIES PASS_REGULAR_EXPRESSION "^Day 12 - Part 1: 40[\r\n]+$")
+add_test(NAME day12_missing_input COMMAND day12 ${CMAKE_SOURCE_DIR}/tests/does_not_exist.txt)
+set_tests_properties(day12_missing_input PROPERTIES WILL_FAIL TRUE)
